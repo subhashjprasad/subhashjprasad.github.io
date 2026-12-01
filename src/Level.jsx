@@ -1,8 +1,9 @@
 import * as THREE from 'three'
 import { CuboidCollider, RigidBody } from '@react-three/rapier'
-import { useState, useRef } from 'react'
+import { useState, useRef, useLayoutEffect } from 'react'
 import { useFrame } from '@react-three/fiber'
-import { useAnimations, useGLTF } from '@react-three/drei'
+import { useGLTF } from '@react-three/drei'
+import SwingingHammer from './SwingingHammer.jsx'
 
 const boxGeometry = new THREE.BoxGeometry(1, 1, 1)
 
@@ -28,13 +29,14 @@ export function BlockSpinner({ position = [ 0, 0, 0 ] })
 {
     const obstacle = useRef()
     const [ speed ] = useState(() => (Math.random() + 0.2) * (Math.random() < 0.5 ? - 1 : 1))
+    const [ rotation ] = useState(() => new THREE.Quaternion())
+    const [ euler ] = useState(() => new THREE.Euler())
 
     useFrame((state) =>
     {
         const time = state.clock.getElapsedTime()
 
-        const rotation = new THREE.Quaternion()
-        rotation.setFromEuler(new THREE.Euler(0, time * speed, 0))
+        rotation.setFromEuler(euler.set(0, time * speed, 0))
         obstacle.current.setNextKinematicRotation(rotation)
     })
 
@@ -48,10 +50,11 @@ export function BlockSpinner({ position = [ 0, 0, 0 ] })
 export function Title({position = [0, 0, 0]})
 {
     const title = useGLTF('./title.glb')
-    title.scene.children.forEach((mesh) =>
-    {
-        mesh.castShadow = true
-    })
+    useLayoutEffect(() => {
+        title.scene.children.forEach(mesh => {
+            mesh.castShadow = true
+        })
+    }, [title.scene])
 
     return <group position={ position }>
         <RigidBody type="dynamic" colliders = {false} restitution={ 0.2 } friction={ 0.6 }>
@@ -65,7 +68,8 @@ export function Level()
 {
     return <>
         <BlockStart position={ [ 0, 0, 0 ] } />
-        <BlockSpinner position={[0, 0, -5]}/>
-        <Title position={[3, 3, 3]} />
+        <BlockSpinner position={[4, 0, -6.6]}/>
+        <SwingingHammer position={[-5, 0, -6.8]} />
+        <Title position={[0, 3, 6]} />
     </>
 }

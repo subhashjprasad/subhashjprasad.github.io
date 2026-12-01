@@ -18,7 +18,7 @@ export default function Experience()
 
         <Text3D 
             font="./fonts/helvetiker_regular.typeface.json" 
-            position = {[-3, 2, 0]}
+            position = {[-3, 0.5, 3]}
             size={ 0.5 }
             height={ 0.1 }
             curveSegments={ 12 }
@@ -33,7 +33,7 @@ export default function Experience()
         </Text3D>
         <Text3D 
             font="./fonts/helvetiker_regular.typeface.json" 
-            position = {[-2.2, 3, 0]}
+            position = {[-2.2, 1.2, 3]}
             size={ 0.2 }
             height={ 0.1 }
             curveSegments={ 12 }

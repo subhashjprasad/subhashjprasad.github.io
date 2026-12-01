@@ -44,22 +44,28 @@ html, body {
 }
 
 body {
-  display: flex;
-  align-items: center;   /* vertical centering */
-  justify-content: center; /* horizontal centering */
   background: var(--bg);
 }
 
-/* --- heading --- */
-h1 {
+/* --- heading (scoped to 3D experience only) --- */
+.canvas-container h1 {
   color: var(--fg);
   font-family: var(--font);
-  font-size: 3rem;       /* tweak size as you like */
+  font-size: 3rem;
   margin: 0;
   text-align: center;
 }
 
 #three-container{width:100%;height:100%;}
+.experience-loading {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #C5F3FC;
+  color: #30202c;
+  font: 1rem 'Open Sans', sans-serif;
+}
 .footer{
   position:fixed;right:0;bottom:0;left:0;
   padding:10px;font:12px 'Roboto',sans-serif;text-align:right;

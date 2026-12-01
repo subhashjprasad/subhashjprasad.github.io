@@ -5,7 +5,6 @@ import { KeyboardControls } from '@react-three/drei';
 import { useEffect } from 'react';
 
 const ThreeDExperience = () => {
-  
   // Use effect to reset scroll and disable overflow when switching to 3D experience
   useEffect(() => {
     window.scrollTo(0, 0); // Scroll to the top when switching to 3D experience
@@ -24,6 +23,7 @@ const ThreeDExperience = () => {
           { name: 'leftward', keys: ['ArrowLeft', 'KeyA'] },
           { name: 'rightward', keys: ['ArrowRight', 'KeyD'] },
           { name: 'jump', keys: ['Space'] },
+          { name: 'recover', keys: ['KeyR'] },
         ]}
       >
         <Canvas
@@ -38,6 +38,7 @@ const ThreeDExperience = () => {
           <Experience />
         </Canvas>
       </KeyboardControls>
+      <div className="recovery-hint"><kbd>R</kbd> Right yourself / return to platform</div>
     </div>
   );
 };
