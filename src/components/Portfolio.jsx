@@ -3,16 +3,6 @@ import './Portfolio.css';
 import { imcExperience, stripeExperience, zipExperience, verizonExperience } from '../data/experiences.js';
 
 const industryExperiences = [
-  {
-    logo: 'images/openai.jpg',
-    company: 'OpenAI',
-    companyColor: '#ffffffff',
-    role: 'Member of Technical Staff',
-    period: 'Incoming Jan 2027',
-    location: 'San Francisco, CA',
-    bullets: [],
-    skills: [],
-  },
   imcExperience,
   stripeExperience,
   zipExperience,
