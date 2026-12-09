@@ -11,7 +11,7 @@ export const imcExperience = {
   period: 'Jun 2026 - Aug 2026',
   location: 'Chicago, IL',
   bullets: [
-    'Low Latency Execution - Received Return Offer',
+    'Low Latency Execution',
   ],
   skills: ['C++'],
 }
@@ -29,7 +29,7 @@ export const stripeExperience = {
   period: 'Jan 2026 – May 2026',
   location: 'Seattle, WA',
   bullets: [
-    'Core Infrastructure - Received Return Offer',
+    'Core Infrastructure',
   ],
   skills: ['Go', 'Ruby', 'Grafana'],
 }
